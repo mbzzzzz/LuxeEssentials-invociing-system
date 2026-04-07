@@ -1,0 +1,501 @@
+:root {
+    --gold: #C5A017;
+    --gold-light: #F4E8B0;
+    --charcoal: #2A2A2A;
+    --grey-text: #666666;
+    --border-color: #E0E0E0;
+    --bg-main: #F4F4F4;
+    --white: #FFFFFF;
+
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-main);
+    color: var(--charcoal);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.app-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* --- CONTROL PANEL (Left Side) --- */
+.control-panel {
+    width: 35%;
+    min-width: 400px;
+    background-color: var(--white);
+    box-shadow: 2px 0 15px rgba(0,0,0,0.05);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.control-header {
+    background-color: var(--charcoal);
+    color: var(--gold);
+    padding: 30px;
+    text-align: center;
+}
+
+.control-header h1 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.control-header .subtitle {
+    font-size: 0.85rem;
+    color: #AAA;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.form-section {
+    padding: 20px 30px;
+    border-bottom: 1px solid var(--bg-main);
+    overflow-y: auto;
+}
+
+.form-section h2 {
+    font-family: var(--font-heading);
+    color: var(--charcoal);
+    font-size: 1.2rem;
+    border-bottom: 2px solid var(--gold);
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-grid .full-width {
+    grid-column: span 2;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--grey-text);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.input-group input, .input-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(197, 160, 23, 0.1);
+}
+
+.item-row {
+    background-color: #FAFAFA;
+    border: 1px dashed var(--border-color);
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    position: relative;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 10px;
+    align-items: end;
+}
+
+.item-row input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    font-family: var(--font-body);
+}
+
+.remove-btn {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: #FF4A4A;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+.btn-primary {
+    background-color: var(--gold);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: #A98914;
+}
+
+.btn-secondary {
+    background-color: var(--bg-main);
+    color: var(--charcoal);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background-color: #EBEBEB;
+}
+
+.generate-btn {
+    margin: 20px 30px 30px 30px;
+    width: calc(100% - 60px);
+    font-size: 1rem;
+    padding: 15px;
+    position: sticky;
+    bottom: 20px;
+    z-index: 20;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* --- PREVIEW PANEL (Right Side) --- */
+.preview-panel {
+    width: 65%;
+    background-color: #DDE1E3;
+    display: flex;
+    justify-content: center;
+    align-items:flex-start;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+/* --- PDF INVOICE TEMPLATE (A4 Proportions) --- */
+.invoice-wrapper {
+    background-color: var(--white);
+    width: 210mm;
+    min-height: 297mm;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    position: relative;
+    overflow: hidden; /* For watermark */
+}
+
+/* Elegant gold strip on the side or top */
+.invoice-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, #D4AF37, #C5A017, #E5C354);
+}
+
+.watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    font-family: var(--font-heading);
+    font-size: 15rem;
+    color: rgba(220, 220, 220, 0.15);
+    z-index: 1;
+    pointer-events: none;
+    user-select: none;
+}
+
+.invoice-inner {
+    padding: 15mm 20mm;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(290mm - 8px); /* Account for gold border */
+}
+
+.invoice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px solid var(--charcoal);
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.brand {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    max-width: 60%;
+}
+
+.logo {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+    object-position: center;
+    flex-shrink: 0;
+}
+
+.brand-info h2 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    color: var(--charcoal);
+    margin-bottom: 2px;
+}
+
+.brand-info p {
+    font-size: 0.85rem;
+    color: var(--grey-text);
+    line-height: 1.4;
+}
+
+.invoice-meta {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-end;
+    max-width: 40%;
+}
+
+.invoice-title-text {
+    font-family: var(--font-heading);
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+    line-height: 1;
+}
+
+.meta-details p {
+    font-size: 0.9rem;
+    color: var(--charcoal);
+    margin-bottom: 3px;
+}
+
+.billing-section {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    background: #FDFDFD;
+    padding: 20px;
+    border-left: 4px solid var(--gold);
+}
+
+.bill-to h3 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    color: var(--grey-text);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.bill-to p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.c-name {
+    font-weight: 700;
+    font-size: 1.2rem !important;
+    color: var(--charcoal);
+}
+
+/* Table Styling */
+.table-container {
+    flex-grow: 1; /* Pushes everything below it to the bottom */
+}
+
+.invoice-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 40px;
+}
+
+.invoice-table th, .invoice-table td {
+    padding: 12px 10px;
+}
+
+.invoice-table th {
+    background-color: var(--charcoal);
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.invoice-table tbody tr {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.invoice-table tbody tr:nth-child(even) {
+    background-color: #FAFCFC; /* very subtle alternate row color */
+}
+
+.invoice-table td {
+    font-size: 0.95rem;
+    color: var(--charcoal);
+}
+
+.col-desc { text-align: left; width: 40%; }
+.col-qty { text-align: center; width: 10%; }
+.col-price { text-align: right; width: 15%; }
+.col-disc { text-align: right; width: 15%; }
+.col-total { text-align: right; width: 20%; font-weight: 600; }
+
+.invoice-summary-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 50px;
+}
+
+.invoice-notes {
+    width: 45%;
+}
+
+.invoice-notes h4 {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    color: var(--gold);
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 4px;
+}
+
+.invoice-notes p {
+    font-size: 0.8rem;
+    color: var(--grey-text);
+    line-height: 1.5;
+}
+
+.invoice-summary {
+    width: 40%;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 10px;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.summary-row.discount-row {
+    color: #D32F2F;
+}
+
+.grand-total {
+    margin-top: 10px;
+    padding: 15px 10px;
+    background-color: var(--charcoal);
+    color: var(--white);
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 2px;
+}
+
+.grand-total .total-amount {
+    color: var(--gold);
+    font-size: 1.3rem;
+}
+
+/* Footer / Auth Signature */
+.invoice-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: auto; /* Pushed to bottom */
+    padding-top: 30px;
+}
+
+.auth-signature {
+    text-align: center;
+    width: 200px;
+}
+
+.auth-signature .line {
+    border-bottom: 1px solid var(--charcoal);
+    margin-bottom: 5px;
+}
+
+.auth-signature p {
+    font-size: 0.85rem;
+    color: var(--grey-text);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.footer-greeting {
+    font-family: var(--font-heading);
+    font-style: italic;
+    color: var(--gold);
+    font-size: 1.1rem;
+}
+
+@media (max-width: 1280px) {
+    .app-container {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .control-panel, .preview-panel {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .preview-panel {
+        padding: 20px;
+    }
+
+    .invoice-wrapper {
+        width: min(210mm, 100%);
+    }
+}

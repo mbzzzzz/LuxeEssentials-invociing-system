@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeEssentials Invoicing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <div class="control-panel">
+            <div class="control-header">
+                <h1>LuxeEssentials</h1>
+                <p class="subtitle">Invoice Generator Panel</p>
+            </div>
+
+            <section class="form-section">
+                <h2>Customer Details</h2>
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Customer Name</label>
+                        <input type="text" id="custName" placeholder="E.g. Ali Khan">
+                    </div>
+                    <div class="input-group">
+                        <label>Phone #</label>
+                        <input type="text" id="custPhone" placeholder="E.g. +92 300 1234567">
+                    </div>
+                    <div class="input-group full-width">
+                        <label>Address</label>
+                        <input type="text" id="custAddress" placeholder="E.g. 123 Perfume Street, Lahore, Pakistan">
+                    </div>
+                    <div class="input-group">
+                        <label>Invoice Date</label>
+                        <input type="date" id="invDate">
+                    </div>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>Items</h2>
+                <div id="items-container">
+                    <!-- Items injected here -->
+                </div>
+                <button class="btn btn-secondary" onclick="addItem()">+ Add Another Item</button>
+            </section>
+
+            <section class="form-section">
+                <h2>Cart Totals</h2>
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Additional Deduction (PKR)</label>
+                        <input type="number" id="extraDeduction" placeholder="0" min="0" oninput="calculateTotal()">
+                    </div>
+                    <div class="input-group">
+                        <label>Delivery Charges (PKR)</label>
+                        <input type="number" id="deliveryFee" placeholder="0" min="0" oninput="calculateTotal()">
+                    </div>
+                </div>
+            </section>
+
+            <button class="btn btn-primary generate-btn" onclick="generatePDF()">Download Professional PDF</button>
+        </div>
+
+        <!-- Right Side: Live Invoice Preview -->
+        <div class="preview-panel">
+            <div class="invoice-wrapper" id="invoice">
+                <!-- Background Watermark -->
+                <div class="watermark">LUXE</div>
+
+                <div class="invoice-inner">
+                    <!-- Header -->
+                    <div class="invoice-header">
+                        <div class="brand">
+                            <img src="logo.png" alt="Logo" class="logo" onerror="this.src=''; this.alt='[Logo Here]';">
+                            <div class="brand-info">
+                                <h2>LuxeEssentials</h2>
+                                <p>Authentic Luxury Fragrances</p>
+                                <p>info@luxeessentials.com</p>
+                                <p>+92 300 1234567 | Lahore, PK</p>
+                            </div>
+                        </div>
+                        <div class="invoice-meta">
+                            <h1 class="invoice-title-text">INVOICE</h1>
+                            <div class="meta-details">
+                                <p><strong>Invoice No:</strong> <span id="previewInvNum">INV-000000</span></p>
+                                <p><strong>Date:</strong> <span id="previewDate"></span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Billing Info -->
+                    <div class="billing-section">
+                        <div class="bill-to">
+                            <h3>Billed To</h3>
+                            <p class="c-name" id="previewName">Customer Name</p>
+                            <p id="previewPhone">+92 XXXXXXXXXX</p>
+                            <p id="previewAddress">Customer Complete Address</p>
+                        </div>
+                    </div>
+
+                    <!-- Table -->
+                    <div class="table-container">
+                        <table class="invoice-table">
+                            <thead>
+                                <tr>
+                                    <th class="col-desc">Description</th>
+                                    <th class="col-qty">Quantity</th>
+                                    <th class="col-price">Unit Price</th>
+                                    <th class="col-disc">Discount</th>
+                                    <th class="col-total">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="preview-items-body">
+                                <!-- Items injected here via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Summary Section -->
+                    <div class="invoice-summary-wrapper">
+                        <div class="invoice-notes">
+                            <h4>Payment Terms</h4>
+                            <p>1. Please retain this invoice for your records.</p>
+                            <p>2. Payment is due upon receipt.</p>
+                            <p>3. No returns on opened fragrances.</p>
+                        </div>
+
+                        <div class="invoice-summary">
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span id="previewSubtotal">Rs. 0.00</span>
+                            </div>
+                            <div class="summary-row discount-row">
+                                <span>Discount</span>
+                                <span id="previewDiscount">-Rs. 0.00</span>
+                            </div>
+                            <div class="summary-row discount-row">
+                                <span>Additional Deduction</span>
+                                <span id="previewExtraDeduction">-Rs. 0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Delivery</span>
+                                <span id="previewDelivery">Rs. 0.00</span>
+                            </div>
+                            <div class="summary-row grand-total">
+                                <span>Total Amount</span>
+                                <span id="previewGrandTotal" class="total-amount">Rs. 0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer / Signatures -->
+                    <div class="invoice-footer">
+                        <div class="auth-signature">
+                            <div class="line"></div>
+                            <p>Authorized Signature</p>
+                        </div>
+                        <p class="footer-greeting">Thank you for choosing LuxeEssentials.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
