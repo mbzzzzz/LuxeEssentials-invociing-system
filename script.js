@@ -154,29 +154,51 @@ function generatePDF() {
         return;
     }
 
+    // Clone the invoice into an isolated container so viewport/panel offsets
+    // from the live UI do not shift content in the exported PDF.
+    const clone = element.cloneNode(true);
+    clone.style.width = '210mm';
+    clone.style.minHeight = '297mm';
+    clone.style.height = '297mm';
+    clone.style.margin = '0';
+    clone.style.boxShadow = 'none';
+    clone.style.position = 'static';
+    clone.style.transform = 'none';
+
+    const sandbox = document.createElement('div');
+    sandbox.style.position = 'fixed';
+    sandbox.style.left = '-10000px';
+    sandbox.style.top = '0';
+    sandbox.style.width = '210mm';
+    sandbox.style.background = '#fff';
+    sandbox.appendChild(clone);
+    document.body.appendChild(sandbox);
+
     // Advanced html2pdf settings for sharp output
     const opt = {
       margin:       0,
       filename:     `LuxeEssentials_Invoice_${invNum}.pdf`,
       image:        { type: 'jpeg', quality: 1.0 },
-      html2canvas:  { scale: 3, useCORS: true, allowTaint: true, backgroundColor: '#ffffff', logging: false },
+      html2canvas:  { scale: 2, useCORS: true, allowTaint: true, backgroundColor: '#ffffff', logging: false, scrollY: 0 },
       jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
-      pagebreak:    { mode: ['avoid-all'] }
+      pagebreak:    { mode: ['css', 'legacy'] }
     };
 
     const btn = document.querySelector('.generate-btn');
     btn.innerText = "Generating PDF...";
     btn.disabled = true;
 
-    html2pdf().set(opt).from(element).save().then(() => {
+    html2pdf().set(opt).from(clone).save().then(() => {
         btn.innerText = "Download Professional PDF";
         btn.disabled = false;
+        sandbox.remove();
         console.log("PDF generated!");
     }).catch((err) => {
         console.error('PDF generation failed:', err);
         alert('PDF generation failed. Please check if logo.png exists and try again.');
         btn.innerText = "Download Professional PDF";
         btn.disabled = false;
+        sandbox.remove();
     });
 }
 

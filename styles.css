@@ -209,6 +209,7 @@ body {
     align-items:flex-start;
     padding: 40px;
     overflow-y: auto;
+    overflow-x: auto;
 }
 
 /* --- PDF INVOICE TEMPLATE (A4 Proportions) --- */
@@ -497,5 +498,149 @@ body {
 
     .invoice-wrapper {
         width: min(210mm, 100%);
+    }
+}
+
+@media (max-width: 1024px) {
+    .control-header {
+        padding: 22px;
+    }
+
+    .form-section {
+        padding: 16px 20px;
+    }
+
+    .generate-btn {
+        margin: 16px 20px 20px 20px;
+        width: calc(100% - 40px);
+        bottom: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        display: block;
+    }
+
+    .app-container {
+        min-height: 100vh;
+    }
+
+    .control-panel, .preview-panel {
+        min-width: 0;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .form-grid .full-width {
+        grid-column: span 1;
+    }
+
+    .item-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .item-row input {
+        font-size: 16px;
+    }
+
+    .input-group input, .input-group textarea {
+        font-size: 16px;
+    }
+
+    .preview-panel {
+        padding: 12px;
+    }
+
+    .invoice-wrapper {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .invoice-inner {
+        padding: 9mm;
+        min-height: auto;
+    }
+
+    .invoice-header {
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .brand, .invoice-meta {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .invoice-meta {
+        text-align: left;
+        align-items: flex-start;
+    }
+
+    .logo {
+        width: 96px;
+        height: 96px;
+    }
+
+    .invoice-title-text {
+        font-size: 2rem;
+        letter-spacing: 2px;
+    }
+
+    .invoice-summary-wrapper, .invoice-footer {
+        flex-direction: column;
+        gap: 14px;
+        align-items: flex-start;
+    }
+
+    .invoice-notes, .invoice-summary {
+        width: 100%;
+    }
+
+    .auth-signature {
+        width: 100%;
+    }
+}
+
+@media (max-width: 560px) {
+    .control-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .control-header .subtitle {
+        font-size: 0.75rem;
+    }
+
+    .btn {
+        font-size: 0.82rem;
+        letter-spacing: 0.5px;
+    }
+
+    .invoice-table th, .invoice-table td {
+        padding: 8px 6px;
+        font-size: 0.72rem;
+    }
+
+    .brand-info h2 {
+        font-size: 1.35rem;
+    }
+
+    .brand-info p {
+        font-size: 0.75rem;
+    }
+
+    .meta-details p {
+        font-size: 0.78rem;
+    }
+
+    .billing-section {
+        margin-bottom: 22px;
+        padding: 12px;
     }
 }
