@@ -3,7 +3,12 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2A2A2A">
+    <!-- Stop iOS/WebView auto-linking the phone number into blue tel: text,
+         which would otherwise leak into the exported invoice. -->
+    <meta name="format-detection" content="telephone=no">
+    <meta name="mobile-web-app-capable" content="yes">
     <title>LuxeEssentials Invoicing</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,6 +16,7 @@
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
         rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="logo-data.js"></script>
     <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -57,10 +63,6 @@
                 <h2>Cart Totals</h2>
                 <div class="form-grid">
                     <div class="input-group">
-                        <label>Additional Deduction (PKR)</label>
-                        <input type="number" id="extraDeduction" placeholder="0" min="0" oninput="calculateTotal()">
-                    </div>
-                    <div class="input-group">
                         <label>Delivery Charges (PKR)</label>
                         <input type="number" id="deliveryFee" placeholder="0" min="0" oninput="calculateTotal()">
                     </div>
@@ -80,12 +82,12 @@
                     <!-- Header -->
                     <div class="invoice-header">
                         <div class="brand">
-                            <img src="logo.png" alt="Logo" class="logo" onerror="this.src=''; this.alt='[Logo Here]';">
+                            <img src="logo.png" alt="Logo" class="logo" id="headerLogo" onerror="this.src=''; this.alt='[Logo Here]';">
                             <div class="brand-info">
                                 <h2>LuxeEssentials</h2>
                                 <p>Authentic Luxury Fragrances</p>
-                                <p>info@luxeessentials.com</p>
-                                <p>+92 300 1234567 | Lahore, PK</p>
+                                <p>luxeessentials30@gmail.com</p>
+                                <p>03088641800 | Lahore, PK</p>
                             </div>
                         </div>
                         <div class="invoice-meta">
@@ -143,10 +145,6 @@
                                 <span>Discount</span>
                                 <span id="previewDiscount">-Rs. 0.00</span>
                             </div>
-                            <div class="summary-row discount-row">
-                                <span>Additional Deduction</span>
-                                <span id="previewExtraDeduction">-Rs. 0.00</span>
-                            </div>
                             <div class="summary-row">
                                 <span>Delivery</span>
                                 <span id="previewDelivery">Rs. 0.00</span>
@@ -161,6 +159,7 @@
                     <!-- Footer / Signatures -->
                     <div class="invoice-footer">
                         <div class="auth-signature">
+                            <img class="signature-stamp" id="stampLogo" alt="" aria-hidden="true">
                             <div class="line"></div>
                             <p>Authorized Signature</p>
                         </div>

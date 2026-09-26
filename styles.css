@@ -16,6 +16,7 @@
     padding: 0;
     box-sizing: border-box;
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -26,13 +27,17 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
+    /* Android WebView "font boosting" rescales text in wide blocks and
+       wrecks the invoice layout. Pin it. */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 .app-container {
     display: flex;
     width: 100%;
-    height: 100%;
-    overflow: hidden;
+    height: 100vh;
+    height: 100dvh; /* accounts for the collapsing mobile URL bar */
 }
 
 /* --- CONTROL PANEL (Left Side) --- */
@@ -71,7 +76,6 @@ body {
 .form-section {
     padding: 20px 30px;
     border-bottom: 1px solid var(--bg-main);
-    overflow-y: auto;
 }
 
 .form-section h2 {
@@ -271,9 +275,12 @@ body {
     max-width: 60%;
 }
 
+/* html2canvas ignores object-fit and stretches the image to fill the box,
+   so the box must carry the logo's own aspect ratio (2816x1536) rather
+   than being squared off. height:auto keeps it correct if the logo changes. */
 .logo {
-    width: 130px;
-    height: 130px;
+    width: 180px;
+    height: auto;
     object-fit: contain;
     object-position: center;
     flex-shrink: 0;
@@ -459,11 +466,29 @@ body {
 .auth-signature {
     text-align: center;
     width: 200px;
+    position: relative;
+}
+
+/* Same object-fit caveat as .logo. top compensates for the box no longer
+   being 190px tall: contain previously centred the image at -77px. */
+.signature-stamp {
+    position: absolute;
+    top: -77px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-12deg);
+    width: 190px;
+    height: auto;
+    object-fit: contain;
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 1;
 }
 
 .auth-signature .line {
     border-bottom: 1px solid var(--charcoal);
     margin-bottom: 5px;
+    position: relative;
+    z-index: 2;
 }
 
 .auth-signature p {
@@ -524,10 +549,20 @@ body {
 
     .app-container {
         min-height: 100vh;
+        min-height: 100dvh;
     }
 
     .control-panel, .preview-panel {
         min-width: 0;
+    }
+
+    /* Keep the sticky action button clear of the home indicator / gesture bar */
+    .control-panel {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .generate-btn {
+        bottom: calc(12px + env(safe-area-inset-bottom));
     }
 
     .form-grid {
@@ -585,7 +620,7 @@ body {
 
     .logo {
         width: 96px;
-        height: 96px;
+        height: auto;
     }
 
     .invoice-title-text {
@@ -644,3 +679,105 @@ body {
         padding: 12px;
     }
 }
+
+/* --- TOUCH ERGONOMICS --- */
+/* Keyed off input capability rather than width, so it also covers tablets
+   and touch laptops at desktop widths. */
+@media (hover: none) and (pointer: coarse) {
+    .btn {
+        min-height: 48px;
+    }
+
+    .remove-btn {
+        width: 34px;
+        height: 34px;
+        top: -14px;
+        right: -14px;
+        font-size: 20px;
+        line-height: 1;
+    }
+
+    .input-group input,
+    .item-row input {
+        min-height: 44px;
+    }
+
+    /* Momentum scrolling inside the panels on iOS WebView */
+    .control-panel, .preview-panel {
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* --- PDF EXPORT: pin the A4 desktop layout regardless of device --- */
+/* Media queries key off the viewport, not the element, so generating from a
+   phone would otherwise bake the mobile layout into the PDF. These class
+   selectors outrank the bare element rules inside the media queries, so
+   the exported invoice is identical on every device. */
+.invoice-wrapper.pdf-render {
+    width: 794px;
+}
+
+.pdf-render .invoice-inner {
+    padding: 15mm 20mm;
+}
+
+.pdf-render .invoice-header {
+    flex-direction: row;
+    gap: 0;
+    margin-bottom: 30px;
+}
+
+.pdf-render .brand {
+    max-width: 60%;
+    width: auto;
+}
+
+.pdf-render .invoice-meta {
+    max-width: 40%;
+    width: auto;
+    text-align: right;
+    align-items: flex-end;
+}
+
+.pdf-render .logo {
+    width: 180px;
+    height: auto;
+}
+
+.pdf-render .invoice-title-text {
+    font-size: 2.8rem;
+    letter-spacing: 4px;
+}
+
+.pdf-render .brand-info h2 { font-size: 1.8rem; }
+.pdf-render .brand-info p { font-size: 0.85rem; }
+.pdf-render .meta-details p { font-size: 0.9rem; }
+
+.pdf-render .billing-section {
+    margin-bottom: 40px;
+    padding: 20px;
+}
+
+.pdf-render .invoice-table th,
+.pdf-render .invoice-table td {
+    padding: 12px 10px;
+}
+
+.pdf-render .invoice-table th { font-size: 0.85rem; }
+.pdf-render .invoice-table td { font-size: 0.95rem; }
+
+.pdf-render .invoice-summary-wrapper {
+    flex-direction: row;
+    gap: 0;
+    align-items: flex-start;
+}
+
+.pdf-render .invoice-footer {
+    flex-direction: row;
+    gap: 0;
+    align-items: flex-end;
+}
+
+.pdf-render .invoice-notes { width: 45%; }
+.pdf-render .invoice-summary { width: 40%; }
+.pdf-render .auth-signature { width: 200px; }

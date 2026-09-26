@@ -1,0 +1,11 @@
+# Stray test/QA output
+result.txt
+result_utf8.txt
+*.log
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
